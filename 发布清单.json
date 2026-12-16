@@ -23,7 +23,7 @@
     "modulesFileCount": 459,
     "modulesTreeSha256": "8e4f1f0bf0414947bf82c04c09c1e2b1a519cac78ba2e7815e3166003083c413"
   },
-  "generatedAt": "2026-12-16T16:21:10+0800",
+  "generatedAt": "2026-12-16T16:25:07+0800",
   "files": [
     {
       "path": "LICENSE",
@@ -34,21 +34,6 @@
       "path": "README.md",
       "sizeBytes": 10868,
       "sha256": "15bdbfc99ef052f4d5617c8e8c5730eed14d8a281cecd7067a883afba72b2056"
-    },
-    {
-      "path": "_export/dwvwvg.zip",
-      "sizeBytes": 3776686,
-      "sha256": "31a4dca9cecc652c520ca35ac83609a877cc40ca2ee12d6b1e03c3d069b69777"
-    },
-    {
-      "path": "_export/unpacked/app_manifest.json",
-      "sizeBytes": 193,
-      "sha256": "1d1da0a79d8c5931198f9c7ba9f95f11c90d6eedfa67e807d436c1665c619190"
-    },
-    {
-      "path": "_export/unpacked/dwvwvg.sql",
-      "sizeBytes": 22359164,
-      "sha256": "32c3b077a04e13b42dba22701bc86b7d647da56eb4c7171ed9cec9c85f6e070a"
     },
     {
       "path": "app_manifest.json",
@@ -2433,7 +2418,7 @@
     {
       "path": "package/dwvwvg-app.zip",
       "sizeBytes": 5282790,
-      "sha256": "c1e2f7807b835f51767cb9a86438d2710bb6ad7fde00148445174dd131c220a7"
+      "sha256": "a1ecf608b3e38da36a7e93c9fa1fd0084e6b6e18278841e70fc056199e17ad36"
     },
     {
       "path": "screenshots/01-kfjd-archive-desk.jpg",
@@ -2491,14 +2476,19 @@
       "sha256": "6384e71d085ba750c9ec3d0a487954a9a9b55440ee31df70802893622ad30219"
     },
     {
+      "path": "清理报告.json",
+      "sizeBytes": 1120,
+      "sha256": "4d85f713495e6ec71d45e5c857cbbdf82db26ec0edf32accd3ce5db599778957"
+    },
+    {
       "path": "部署说明.md",
-      "sizeBytes": 4235,
-      "sha256": "ffe296dd819e03831ab909f87b378e7b8478945de8d44a49dfad0db54c4b1918"
+      "sizeBytes": 4439,
+      "sha256": "448d87a45decf88a17e54a5dd3a4bf384ff701a8a5caa794a7abc157697206e6"
     },
     {
       "path": "项目信息.json",
       "sizeBytes": 3537,
-      "sha256": "26fc0525dfc6dbbaf5380af0febe2f72779695ed1ec054ebe46e47a0fe931e76"
+      "sha256": "79ac5e52457da298d3b7dcdeee70048de1941b64ee8a6b6daba11e9c07846fa2"
     }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0",
+  "appKey": "dwvwvg",
+  "cleanedAt": "2026-12-16 16:23:54",
+  "removed": [
+    {
+      "path": "database",
+      "bytes": 22360528
+    },
+    {
+      "path": "package",
+      "bytes": 5282790
+    },
+    {
+      "path": "frontend",
+      "bytes": 7012358
+    },
+    {
+      "path": "manual",
+      "bytes": 10120192
+    },
+    {
+      "path": "screenshots",
+      "bytes": 955978
+    },
+    {
+      "path": "manual/档案开放鉴定管理系统/doc/档案开放鉴定管理系统使用手册.docx",
+      "bytes": 10120192
+    },
+    {
+      "path": "_export",
+      "bytes": 26136043,
+      "note": "原始导出件含真实凭证哈希，未提交且清理时一并删除"
+    }
+  ],
+  "freedBytes": 81988081,
+  "freedMB": 78.2,
+  "kept": [
+    "LICENSE",
+    "README.md",
+    "app_manifest.json",
+    "凭证清理报告.json",
+    "发布清单.json",
+    "清理报告.json",
+    "部署说明.md",
+    "项目信息.json"
+  ],
+  "note": "远端仓库已保留 SQL/前端/截图/手册；本地与生产服务器只留 md/json/LICENSE 以节省磁盘。再次发布需重新 export。"
+}
