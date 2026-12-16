@@ -1,0 +1,45 @@
+
+.m-focus[data-v-78c187b8] { min-height: 100vh; background: #f4f8fe;
+}
+.m-body[data-v-78c187b8] { padding: 10px 12px 20px;
+}
+.m-kpis[data-v-78c187b8] { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;
+}
+.m-kpi[data-v-78c187b8] { background: #fff; border-radius: 12px; padding: 12px; border: 1px solid #e6eefb;
+}
+.m-kpi b[data-v-78c187b8] { display: block; font-size: 20px; color: #1f4fa8;
+}
+.m-kpi span[data-v-78c187b8] { font-size: 12px; color: #7b8aa0;
+}
+.m-tabs[data-v-78c187b8] { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0;
+}
+.m-tabs button[data-v-78c187b8] { flex: 0 0 auto; min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #e2eaf7; background: #fff; color: #4a5a73; font-size: 13px;
+}
+.m-tabs button.active[data-v-78c187b8] { background: #1f4fa8; color: #fff; border-color: #1f4fa8;
+}
+.m-card[data-v-78c187b8] { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid #e9eff9;
+}
+.m-card-head[data-v-78c187b8] { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #22324b;
+}
+.m-card-meta[data-v-78c187b8] { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6d7c93;
+}
+.m-card-actions[data-v-78c187b8] { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;
+}
+.m-card-actions .van-button[data-v-78c187b8] { min-height: 34px;
+}
+.m-pager[data-v-78c187b8] { margin-top: 12px;
+}
+.m-form-wrap[data-v-78c187b8] { height: 100%; overflow: auto; padding: 12px;
+}
+.m-list-title[data-v-78c187b8] { font-size: 15px; font-weight: 600; color: #22324b; margin-bottom: 10px;
+}
+.m-sub-card[data-v-78c187b8] { border: 1px solid #e9eff9; border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #2b3a52;
+}
+.m-sub-card span[data-v-78c187b8] { font-size: 12px; color: #7b8aa0;
+}
+.m-chart-card[data-v-78c187b8] { background: #fff; border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid #e9eff9;
+}
+.m-chart-title[data-v-78c187b8] { font-size: 14px; font-weight: 600; color: #26364f; margin-bottom: 6px;
+}
+.m-chart[data-v-78c187b8] { height: 240px; width: 100%;
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI + 开放鉴定 + 系统</title>
+<meta name="keywords" content="开放鉴定业务,档案开放鉴定,AI 原生,低代码,开放鉴定作业">
+<meta name="description" content="AI + 开放鉴定 + 系统：AI 原生鉴定，一件不糊涂。三级留痕、理由可查、进度可见">
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+:root{--blue:#1d5fd0;--deep:#123a7a;--ink:#20304a;--mute:#6b7a90;--line:#e3edff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#f7faff;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.brand{font-weight:700;color:var(--deep);letter-spacing:.5px}
+.nav-links{display:flex;gap:22px;font-size:14px;color:#3a4c68}
+.nav-links a:hover{color:var(--blue)}
+.hero{height:550px;background:radial-gradient(1200px 500px at 50% -10%,#dce9ff 0%,#f7faff 60%),linear-gradient(135deg,#eaf2ff,#ffffff);display:flex;align-items:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,#8fc0ff55,transparent 65%);filter:blur(10px)}
+.hero-in{max-width:1180px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+.hero h1{font-size:46px;line-height:1.25;color:var(--deep);letter-spacing:2px}
+.hero .slogan{margin-top:14px;font-size:22px;color:var(--blue);font-weight:600}
+.hero .three{margin-top:10px;font-size:15px;color:var(--mute);letter-spacing:3px}
+.hero .btns{margin-top:28px;display:flex;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:24px;border:1px solid var(--blue);cursor:pointer;font-size:15px}
+.btn-main{background:linear-gradient(135deg,#1d5fd0,#4a90e2);color:#fff;border:none;box-shadow:0 10px 24px #1d5fd033}
+.btn-ghost{background:#fff;color:var(--blue)}
+section{padding:66px 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h2{font-size:30px;color:var(--deep);letter-spacing:1px}
+.sub{color:var(--mute);margin-top:8px;font-size:15px}
+.grid{display:grid;gap:18px;margin-top:26px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #1d5fd00d}
+.card h3{font-size:17px;color:var(--deep);margin-bottom:8px}
+.card p{font-size:14px;color:var(--mute)}
+.pain{background:linear-gradient(180deg,#f3f8ff,#fff)}
+.pain .card{border-left:4px solid #f5a623}
+.demo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:22px}
+.demo-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.track{height:8px;background:#eef3fb;border-radius:6px;overflow:hidden;margin:12px 0}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d5fd0,#5fa8ff);animation:run 6s linear infinite}
+@keyframes run{0%{width:6%}45%{width:62%}70%{width:80%}100%{width:6%}}
+.demo-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.demo-cell{background:#f7faff;border:1px dashed #cfe0fb;border-radius:10px;padding:14px;font-size:13px;color:#41546f}
+.demo-cell b{display:block;color:var(--blue);font-size:18px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.metric{background:linear-gradient(135deg,#eef5ff,#fff);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.metric b{display:block;font-size:26px;color:var(--blue)}
+.metric span{font-size:12px;color:var(--mute)}
+.stack{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;margin-top:24px}
+.stack .art{height:220px;border-radius:18px;background:linear-gradient(135deg,#1d5fd0,#7db4ff);position:relative;overflow:hidden}
+.stack .art:after{content:"";position:absolute;inset:22px;border:1px solid #ffffff66;border-radius:12px;background:repeating-linear-gradient(90deg,#ffffff22 0 1px,transparent 1px 26px)}
+.cta{background:linear-gradient(135deg,#123a7a,#2f6fed);color:#fff;border-radius:20px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{color:#fff}
+.cta p{color:#d7e5ff}
+footer{background:#0f2a57;color:#a9c2e6;padding:34px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.mask{position:fixed;inset:0;background:#0b1c3a88;display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:16px;width:560px;max-width:100%;padding:24px}
+.modal h3{color:var(--deep);font-size:19px;margin-bottom:6px}
+.modal .row{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.modal label{font-size:13px;color:#4a5a73}
+.modal input,.modal select,.modal textarea{width:100%;border:1px solid #dbe6f6;border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+.modal textarea{min-height:84px;resize:vertical}
+.modal .req{color:#c0392b}
+.modal .foot{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+.modal .err{color:#c0392b;font-size:12px;margin-top:6px;min-height:16px}
+.modal .ok{color:#1f8f6b;font-size:14px;margin-top:10px}
+@media(max-width:900px){.g3,.g4,.metrics{grid-template-columns:1fr 1fr}.hero h1{font-size:32px}.stack{grid-template-columns:1fr}}
+
+@media(max-width:600px){.hero{height:640px}.hero h1{font-size:28px;letter-spacing:1px}.hero .slogan{font-size:18px}
+.g3,.g4,.metrics,.demo-rows{grid-template-columns:1fr}.nav-links{display:none}.nav-in{height:56px}
+.btn{min-height:44px;width:100%}.hero .btns{flex-direction:column}section{padding:40px 0}h2{font-size:22px}
+.cta{flex-direction:column;align-items:flex-start}.stack{grid-template-columns:1fr}}
+
+/* ===== 底部区域：与 http://www.ccunc.com/ 完全一致 ===== */
+.site-footer{margin-top:56px;background:linear-gradient(180deg,#F6F9FF,#EDF3FC);border-top:1px solid #E1EAF7;padding:40px 0 20px;color:#5b6b82}
+.site-footer .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.site-footer .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:26px}
+.site-footer .f-col h4{font-size:13.5px;color:#12234a;margin:0 0 12px;font-weight:800}
+.site-footer .f-col ul{list-style:none;padding:0;margin:0}
+.site-footer .f-col li{font-size:12.5px;color:#5b6b82;margin-bottom:9px;cursor:pointer;transition:color .2s}
+.site-footer .f-col li:hover{color:#00B2FF}
+.site-footer .f-brand-desc{font-size:12.5px;color:#5b6b82;line-height:1.9;margin:10px 0 14px}
+.site-footer .qr-box{width:96px;height:96px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#DDE9FF,#EDF5FF);border:1px dashed rgba(0,178,255,.4);color:#00B2FF;font-size:12px;flex-direction:column;gap:6px;cursor:pointer}
+.site-footer .footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid #DDE7F5;display:flex;justify-content:space-between;font-size:12px;color:#5b6b82;flex-wrap:wrap;gap:8px}
+.site-footer .logo-mark{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00B2FF,#165DFF);color:#fff;font-size:17px;box-shadow:0 6px 14px rgba(0,178,255,.4)}
+.ftoast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#12234a;color:#fff;font-size:13px;line-height:1.6;padding:12px 18px;border-radius:10px;box-shadow:0 14px 30px rgba(3,12,28,.3);z-index:200;max-width:min(560px,90vw);display:none}
+@media(max-width:900px){.site-footer .footer-cols{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="hero-in">
+  <h1>AI + 开放鉴定 + 系统</h1>
+  <div class="slogan">AI 原生鉴定，一件不糊涂</div>
+  <div class="three">三级留痕、理由可查、进度可见</div>
+  <div class="btns"><button class="btn btn-main" onclick="openApply()">申请体验</button><a class="btn btn-ghost" href="#cap">看看能做什么</a></div>
+</div></header>
+
+<section id="value"><div class="wrap">
+  <h2>一句话讲清：一个底座，贯通三层</h2>
+  <p class="sub">AI 中台负责生产，AI 工作台负责使用，低代码平台负责持续改造。</p>
+  <div class="stack">
+    <div>
+      <div class="card"><h3>AI 中台（生产）</h3><p>把法规、著录规则与历史鉴定结论沉淀成知识，模型先给出结论与依据。</p></div>
+      <div class="card" style="margin-top:14px"><h3>AI 工作台（使用）</h3><p>以 AI 为主、人工审核为辅，鉴定员只核关键判断，效率按天计。</p></div>
+      <div class="card" style="margin-top:14px"><h3>低代码平台（改造）</h3><p>对话即改、快速上线、持续自迭代，业务规则变了不用等排期。</p></div>
+    </div>
+    <div class="art"></div>
+  </div>
+</div></section>
+
+<section id="pain" class="pain"><div class="wrap">
+  <h2>会思考、能执行、可追溯</h2>
+  <p class="sub">不是把纸搬上屏，而是把判断的依据留住。</p>
+  <div class="grid g4"><div class="card"><h3>计划靠拍脑袋</h3><p>先鉴哪批没数，年度计划与实际两张皮。</p></div><div class="card"><h3>密码多年，不知从哪下手</h3><p>到期档案成批堆着，谁先谁后说不清。</p></div><div class="card"><h3>划控凭经验，理由说不出</h3><p>同一类档案两组结论不同，复核没依据。</p></div><div class="card"><h3>意见一改就丢</h3><p>覆盖式修改，几年后查不到当时怎么定。</p></div></div>
+</div></section>
+
+<section id="cap"><div class="wrap">
+  <h2>四件事办到底</h2>
+  <p class="sub">开放鉴定业务套件的核心能力，每一条都能落到页面。</p>
+  <div class="grid g4"><div class="card" @click="go('scene')"><h3>计划定范围、任务派到人</h3><p>年度范围与卷数一次定，拆任务到承办人。</p></div><div class="card" @click="go('scene')"><h3>三级意见逐件留痕</h3><p>初审、复审、终审按时间追加，不覆盖。</p></div><div class="card" @click="go('scene')"><h3>专家按专业抽取评议</h3><p>按领域抽人，评议意见并入意见链。</p></div><div class="card" @click="go('scene')"><h3>延期复核有账可查</h3><p>到期再议有记录，下次不用从头翻。</p></div></div>
+</div></section>
+
+<section id="demo" style="background:#f3f8ff"><div class="wrap">
+  <h2>从台账到结论，三步走完</h2>
+  <p class="sub">演示数据为模拟规模，实际操作按馆藏量级展开。</p>
+  <div class="demo">
+    <div class="demo-bar"><span>流程演示：建档 → 鉴定 → 开放</span><span>自动播放 · 循环</span></div>
+    <div class="track"><i></i></div>
+    <div class="demo-rows"><div class="demo-cell"><b>JF-2026-011</b>年度开放鉴定 · 年度 · 18/24 · 11-30</div><div class="demo-cell"><b>JF-2026-012</b>专项鉴定 · 专项 · 12/16 · 12-15</div><div class="demo-cell"><b>JF-2026-013</b>延期复核 · 复核 · 6/8 · 12-20</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>少几个人、快几天</h2>
+  <div class="metrics"><div class="metric"><b>4</b><span>个模块</span></div><div class="metric"><b>3</b><span>级复核</span></div><div class="metric"><b>100%</b><span>留痕</span></div><div class="metric"><b>按天计</b><span>上线周期</span></div></div>
+</div></section>
+
+<section id="tech"><div class="wrap">
+  <h2>一个底座，两层智能</h2>
+  <p class="sub">AI 中台 + 低代码平台 = 软件项目 SOP；四大智能体库协同，岗位 SOP 自主拆解编排自进化。</p>
+  <div class="grid g3">
+    <div class="card"><h3>模型与知识</h3><p>法规与著录规则进知识库，结论有出处。</p></div>
+    <div class="card"><h3>五库复用</h3><p>知识、技能、提示词、工具、流程，业务人员自己用。</p></div>
+    <div class="card"><h3>可视与留痕</h3><p>图表与画布都能落库，审查看得见过程。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <div><h2>把开放鉴定跑成一条流水线</h2><p>从家底到开放目录，一套页面走完。</p></div>
+  <button class="btn btn-main" onclick="openApply()">申请体验</button>
+</div></div></section>
+
+<footer id="footer" class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="f-col">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+            <span class="logo-mark"><i class="fa fa-cubes"></i></span>
+            <span style="font-size:15px;font-weight:800;color:#12234a;">苏柏亚AI智能低代码平台</span>
+          </div>
+          <div class="f-brand-desc">
+            AI中台+低代码平台：聚是生产线，散是高精尖。<br>
+            以AI使用为主、人工审核为辅，构建新一代企业级软件生产体系。
+          </div>
+          <div class="qr-box" onclick="ftoast('扫码预约演示：请联系商务获取演示二维码')">
+            <i class="fa fa-qrcode" style="font-size:26px;"></i>
+            <span>扫码预约演示</span>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>产品介绍</h4>
+          <ul>
+            <li onclick="fnav('cap')">面向AI的低代码平台</li>
+            <li onclick="fnav('tech')">通用AI中台</li>
+            <li onclick="fnav('tech')">AI中台+低代码平台</li>
+            <li onclick="fnav('demo')">重点页面</li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>解决方案</h4>
+          <ul>
+            <li onclick="ftoast('行业解决方案：面向制造、金融、政务、能源、医疗等行业提供AI驱动的低代码解决方案')">行业解决方案</li>
+            <li onclick="ftoast('零低一体开发：零代码快速搭建标准化场景，低代码补齐个性化细节')">零低一体开发</li>
+            <li onclick="ftoast('软件生产线：以智能体接力作业为核心，构建从需求到运维的全流程自动化')">软件生产线</li>
+            <li onclick="ftoast('多应用托管：统一底座多应用托管，一套平台支撑上百业务系统稳定运行')">多应用托管</li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>资源中心</h4>
+          <ul>
+            <li onclick="ftoast('文档资源：平台登录、引擎手册、智能体开发、低代码扩展与运维部署')">文档资源</li>
+            <li onclick="ftoast('PPT资源：产品白皮书与平台介绍材料')">PPT资源</li>
+            <li onclick="ftoast('客户案例：已服务多家企业客户，覆盖政务、档案、教育、制造等行业')">客户案例</li>
+            <li onclick="ftoast('产品知识库：沉淀引擎说明、组件手册、最佳实践与常见问题')">产品知识库</li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>关于我们</h4>
+          <ul>
+            <li onclick="ftoast('苏柏亚专注于企业级AI低代码平台研发，以通用AI中台与面向AI的低代码平台为核心')">公司简介</li>
+            <li onclick="ftoast('联系方式：咨询热线 400-000-0000 · business@suobaiya.com')">联系方式</li>
+            <li onclick="ftoast('产品语音介绍：演示环境中暂未挂载音频文件')">产品语音介绍</li>
+            <li onclick="ftoast('产品视频演示：演示环境中暂未挂载视频文件')">产品视频演示</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2024 苏柏亚智能科技 版权所有 · 保留所有权利</span>
+        <span>备案号：京ICP备00000000号-1 · 京公网安备 11000000000000号</span>
+      </div>
+    </div>
+  </footer>
+<div class="mask" id="applyMask">
+  <div class="modal">
+    <h3>申请体验</h3>
+    <p class="sub">留下联系方式，我们会尽快安排演示。</p>
+    <form id="applyForm" onsubmit="return false">
+      <div class="row"><label>姓名 <i class="req">*</i></label><input id="applyName" placeholder="您的姓名"></div>
+      <div class="row"><label>手机号 <i class="req">*</i></label><input id="applyPhone" placeholder="11 位手机号" maxlength="11"></div>
+      <div class="row"><label>单位</label><input id="applyOrg" placeholder="单位名称（选填）"></div>
+      <div class="row"><label>想了解什么</label><textarea id="applyNote" placeholder="例如：档案开放鉴定流程、与现有系统的对接"></textarea></div>
+      <div class="err" id="applyErr"></div>
+      <div class="foot"><button type="button" class="btn btn-ghost" onclick="closeApply()">取消</button>
+      <button type="button" class="btn btn-main" onclick="submitApply()">提交申请</button></div>
+    </form>
+    <div id="applyOk" style="display:none"><p class="ok">您的申请已提交，工作人员会尽快和您联系</p>
+      <div class="foot"><button class="btn btn-main" onclick="closeApply()">知道了</button></div></div>
+  </div>
+</div>
+<script>
+var applyMask=document.getElementById('applyMask');
+function openApply(){document.getElementById('applyForm').style.display='';document.getElementById('applyOk').style.display='none';document.getElementById('applyErr').textContent='';applyMask.classList.add('on');}
+function closeApply(){applyMask.classList.remove('on');}
+function submitApply(){var name=(document.getElementById('applyName').value||'').trim();var phone=(document.getElementById('applyPhone').value||'').trim();var err=document.getElementById('applyErr');if(!name){err.textContent='请填写姓名';return;}if(!/^1\d{10}$/.test(phone)){err.textContent='请填写 11 位手机号';return;}var org=document.getElementById('applyOrg'),note=document.getElementById('applyNote');__sqsySubmit({name:name,mobile:phone,company:org?(org.value||'').trim():'',summary:note?(note.value||'').trim():''},function(){document.getElementById('applyForm').style.display='none';document.getElementById('applyOk').style.display='block';});}
+applyMask&&applyMask.addEventListener('click',function(e){if(e.target===applyMask)closeApply();});
+</script>
+
+<div class="ftoast" id="ftoast"></div>
+<script>
+function ftoast(msg){
+  var el=document.getElementById('ftoast');
+  el.textContent=msg;el.style.display='block';
+  clearTimeout(window.__ft);window.__ft=setTimeout(function(){el.style.display='none';},2600);
+}
+function fnav(id){
+  var el=document.getElementById(id);
+  if(el){window.scrollTo({top:el.offsetTop-64,behavior:'smooth'});}else{ftoast('该内容在本页未单独展开');}
+}
+</script>
+
+<script>
+function __sqsySubmit(payload, done){
+  var url='http://sopia.cc/prod-api/api/lc/data-service/visitor_lc_sqsy_submit';
+  function fail(msg){ alert(msg || '提交失败，请稍后重试或致电 010-60935298 / 4006630810'); }
+  if(!window.fetch){ fail(); return; }
+  try{
+    window.fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-App-Id':'kxltki'},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j && Number(j.code)===200){ done(); } else { fail(j && j.msg); } })
+      .catch(function(){ fail(); });
+  }catch(e){ fail(); }
+}
+</script>
+</body>
+</html>

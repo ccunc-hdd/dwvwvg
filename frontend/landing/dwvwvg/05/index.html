@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI + 鉴定分析 + 系统</title>
+<meta name="keywords" content="鉴定统计分析,档案开放鉴定,AI 原生,低代码">
+<meta name="description" content="AI + 鉴定分析 + 系统：AI 原生研判，家底算得准。进度透明、结构清楚、预警前置。">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/fontawesome-free-5.15.4/css/all.min.css">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/theme-chalk/index.css">
+<link rel="stylesheet" href="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/theme-chalk/index.css" media="print" onload="this.media='all'">
+<script src="https://www.huidiandian.com/statics/main/plugins/vue/2.6.10/vue.min.js"></script>
+<script src="https://www.huidiandian.com/statics/main/plugins/element-ui/2.15.6/index.js"></script>
+<script src="https://www.huidiandian.com/statics/main/plugins/echarts/5.4.3/echarts.min.js"></script>
+<script src="https://js.users.51.la/21236331.js"></script>
+<style>
+:root{--blue:#1d5fd0;--deep:#123a7a;--ink:#20304a;--mute:#6b7a90;--line:#e3edff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#f7faff;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;height:64px;background:linear-gradient(90deg,rgba(6,14,26,.72),rgba(10,30,61,.62),rgba(6,14,26,.72));backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,178,255,.18)}
+.nav.solid{background:linear-gradient(90deg,#06121F,#0B2545 55%,#06121F);box-shadow:0 8px 22px rgba(3,12,28,.35)}
+.nav-in{max-width:1200px;margin:0 auto;height:64px;display:flex;align-items:center;gap:18px;padding:0 20px}
+.brand{display:flex;align-items:center;gap:10px;color:#EAF4FF;font-weight:800;font-size:15px}
+.brand i{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;background:linear-gradient(135deg,#00B2FF,#165DFF);box-shadow:0 6px 14px rgba(0,178,255,.35)}
+.nav-links{display:flex;gap:2px;align-items:center;margin-left:auto}
+.nav-item{position:relative;padding:20px 13px;font-size:14px;color:rgba(234,244,255,.78);cursor:pointer;white-space:nowrap}
+.nav-item:hover{color:#fff}
+.nav-item .caret{font-size:10px;margin-left:4px;color:rgba(0,214,255,.75)}
+.drop{position:absolute;top:56px;left:50%;transform:translateX(-50%);min-width:196px;background:#0B1E37;border:1px solid rgba(0,178,255,.22);border-radius:12px;box-shadow:0 18px 40px rgba(3,12,28,.5);padding:8px;display:none}
+.nav-item:hover .drop{display:block}
+.drop a{display:block;padding:9px 12px;border-radius:8px;font-size:13px;color:rgba(234,244,255,.78)}
+.drop a:hover{background:rgba(0,178,255,.14);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:24px;border:1px solid transparent;cursor:pointer;font-size:15px;font-family:inherit;transition:.2s}
+.btn-main{background:linear-gradient(135deg,#1d5fd0,#4a90e2);color:#fff;border:none;box-shadow:0 12px 26px rgba(29,95,208,.24)}
+.btn-ghost{background:#fff;color:var(--blue);border-color:var(--blue)}
+.hero{position:relative;height:550px;padding-top:64px;overflow:hidden;background:linear-gradient(135deg,#06122A 0%,#0B2A52 38%,#1B5FA8 72%,#7FB6E8 100%)}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero-grid{position:absolute;inset:0;z-index:1;opacity:.34;background-image:linear-gradient(rgba(0,178,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,178,255,.16) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 50% 38%,#000 24%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 24%,transparent 76%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(620px 320px at 78% 18%,rgba(0,214,255,.22),transparent 70%),radial-gradient(520px 300px at 12% 88%,rgba(22,93,255,.28),transparent 72%)}
+.hero-inner{position:relative;z-index:3;max-width:1200px;margin:0 auto;padding:0 20px;height:calc(550px - 64px);display:grid;grid-template-columns:1.05fr 1fr;gap:38px;align-items:center}
+.hero-type{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(0,178,255,.2),rgba(22,93,255,.12));border:1px solid rgba(0,178,255,.4);border-radius:20px;padding:6px 15px;margin-bottom:16px;color:#00D6FF;font-size:13px;font-weight:700}
+.hero h1{font-size:42px;line-height:1.2;font-weight:900;letter-spacing:1px;margin:0 0 14px;background:linear-gradient(100deg,#FFFFFF 0%,#9FE6FF 46%,#7FB6E8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-style:normal;color:inherit}
+.hero .slogan{font-size:21px;font-weight:700;color:#EAF4FF;margin-bottom:8px}
+.hero .three{font-size:14px;letter-spacing:3px;color:rgba(234,244,255,.66);margin-bottom:24px}
+.hero .btns{display:flex;gap:14px}
+.hero .btn-main{background:linear-gradient(135deg,#00B2FF,#165DFF);border:none;color:#fff;box-shadow:0 12px 26px rgba(0,120,255,.35)}
+.hero .btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(0,214,255,.55);color:#BFEBFF}
+.hero-art{position:relative;width:100%;height:300px;z-index:3}
+.hero-art .pane{position:absolute;inset:0;border-radius:16px;background:linear-gradient(160deg,rgba(11,37,69,.86),rgba(6,20,40,.9));border:1px solid rgba(0,178,255,.28);box-shadow:0 26px 60px rgba(3,12,28,.45);overflow:hidden}
+.hero-art .pane::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(90deg,rgba(0,178,255,.18),transparent);border-bottom:1px solid rgba(0,178,255,.18)}
+.hero-art .pane::after{content:"";position:absolute;left:16px;right:16px;top:52px;bottom:16px;border-radius:10px;background:repeating-linear-gradient(0deg,rgba(0,178,255,.09) 0 1px,transparent 1px 34px)}
+.hero-art .float{position:absolute;background:rgba(9,30,56,.92);border:1px solid rgba(0,178,255,.3);border-radius:10px;box-shadow:0 12px 28px rgba(3,12,28,.4);padding:9px 13px;font-size:12px;color:#CFE8FF;z-index:2}
+.hero-art .f1{left:-16px;top:38px}.hero-art .f2{right:-12px;top:124px}.hero-art .f3{left:34px;bottom:-12px}
+.hero-art .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00E0B0;margin-right:6px;box-shadow:0 0 8px #00E0B0}
+section{padding:70px 0}
+h2{font-size:30px;color:var(--deep);letter-spacing:1px}
+h2 small{display:block;font-size:14px;color:var(--mute);letter-spacing:0;font-weight:400;margin-top:8px}
+.grid{display:grid;gap:18px;margin-top:28px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(29,95,208,.05);transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(29,95,208,.12)}
+.card .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;background:linear-gradient(135deg,#1d5fd0,#6aa8ff);margin-bottom:14px}
+.card h3{font-size:17px;color:var(--deep);margin-bottom:8px}
+.card p{font-size:14px;color:var(--mute)}
+.pain{background:linear-gradient(180deg,#f2f7ff,#fff)}
+.pain .card{border-left:4px solid #f5a623}
+.pain .card .ic{background:linear-gradient(135deg,#f5a623,#ffce7a)}
+.demo-wrap{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 34px rgba(29,95,208,.08)}
+.demo-top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f5f9ff,#fff);gap:12px;flex-wrap:wrap}
+.demo-top .tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab-btn{min-height:38px;padding:0 16px;border-radius:19px;border:1px solid #dbe6f6;background:#fff;color:#4a5a73;font-size:13px;cursor:pointer;font-family:inherit}
+.tab-btn.on{background:linear-gradient(135deg,#1d5fd0,#4a90e2);color:#fff;border-color:transparent}
+.demo-body{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:360px}
+.demo-left{padding:26px;border-right:1px solid var(--line);background:linear-gradient(180deg,#fbfdff,#fff)}
+.demo-left h4{font-size:19px;color:var(--deep);margin-bottom:10px}
+.demo-left p{font-size:13px;color:var(--mute);min-height:60px}
+.demo-kv{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+.demo-kv b{display:block;font-size:22px;color:var(--blue)}
+.demo-kv span{font-size:12px;color:#8b99ad}
+.progress{height:6px;background:#eaf1fb;border-radius:4px;overflow:hidden;margin-top:16px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d5fd0,#6aa8ff);transition:width .4s}
+.demo-right{padding:22px;background:linear-gradient(135deg,#f6faff,#fff)}
+.mock{border:1px solid #e2ebf9;border-radius:14px;background:#fff;height:100%;min-height:310px;overflow:hidden}
+.mock-bar{height:42px;display:flex;align-items:center;gap:8px;padding:0 14px;background:linear-gradient(90deg,#eef5ff,#f9fcff);border-bottom:1px solid #e8f0fb}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:#c9dcf7}
+.mock-bar span{margin-left:auto;font-size:12px;color:#8b99ad}
+.mock-body{padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px}
+.mock-side{display:flex;flex-direction:column;gap:8px}
+.mock-side b{height:30px;border-radius:8px;background:linear-gradient(90deg,#eaf2ff,#f7fbff);border:1px solid #e2ebf9;display:flex;align-items:center;padding-left:10px;font-size:11px;color:#5b7ba8;font-weight:500}
+.mock-side b.on{background:linear-gradient(90deg,#dceaff,#f1f7ff);border-color:#b9d4fb;color:#1f4fa8}
+.mock-main{display:flex;flex-direction:column;gap:8px}
+.mock-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mock-kpis div{height:52px;border-radius:9px;background:linear-gradient(135deg,#eef5ff,#fff);border:1px solid #e6eefb;display:flex;flex-direction:column;justify-content:center;padding-left:10px;font-size:10px;color:#8b99ad}
+.mock-kpis div b{font-size:15px;color:#1f4fa8}
+.mock-row{height:30px;border-radius:7px;background:repeating-linear-gradient(90deg,#f2f7ff 0 70px,#fff 70px 74px);border:1px solid #eef4fc;display:flex;align-items:center;padding-left:10px;font-size:11px;color:#6d829f}
+.mock-row.h{background:#f7fbff;color:#9aabc4;font-size:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.metric{background:linear-gradient(135deg,#eef5ff,#fff);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;position:relative}
+.metric i{font-size:18px;color:#5b9bff}
+.metric b{display:block;font-size:28px;color:var(--blue);margin-top:6px}
+.metric span{font-size:12px;color:var(--mute)}
+.metric .note{display:none;position:absolute;left:12px;right:12px;bottom:8px;font-size:11px;color:#8b99ad;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}
+.metric:hover .note{display:block}
+.tech{background:linear-gradient(180deg,#f3f8ff,#fff)}
+.tech-tabs{display:flex;margin-top:24px;border-bottom:1px solid #dbe6f6}
+.tech-tabs button{flex:1;min-height:52px;border:none;background:transparent;font-size:15px;color:#5a6b84;cursor:pointer;font-family:inherit;position:relative}
+.tech-tabs button.on{color:var(--blue);font-weight:600}
+.tech-tabs button.on:after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#1d5fd0,#6aa8ff)}
+.tech-body{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:22px}
+.tech-cards{display:grid;gap:12px}
+.tech-cards .card{padding:18px 20px}
+.tech-chart-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+#techChart{width:100%;height:280px}
+.cta{background:linear-gradient(135deg,#123a7a,#2f6fed);color:#fff;border-radius:20px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{color:#fff;font-size:26px}
+.cta p{color:#d7e5ff;margin-top:6px}
+footer{background:#0f2a57;color:#a9c2e6;padding:34px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.mask{position:fixed;inset:0;background:rgba(11,28,58,.55);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:16px;width:560px;max-width:100%;padding:26px;box-shadow:0 30px 60px rgba(11,28,58,.3)}
+.modal h3{color:var(--deep);font-size:20px;margin-bottom:4px}
+.modal .sub{font-size:12px;color:var(--mute);margin-bottom:6px}
+.modal .row{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.modal label{font-size:13px;color:#4a5a73}
+.modal label .req{color:#c0392b}
+.modal input,.modal select,.modal textarea{width:100%;border:1px solid #dbe6f6;border-radius:10px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
+.modal textarea{min-height:84px}
+.modal .err{color:#c0392b;font-size:12px;margin-top:8px;min-height:16px}
+.modal .ok{color:#1f8f6b;font-size:14px;margin-top:12px}
+.modal .foot{margin-top:18px;display:flex;justify-content:flex-end;gap:10px}
+@media(max-width:1000px){.hero-art{display:none}.hero-inner{grid-template-columns:1fr}.grid.g3,.grid.g4,.metrics{grid-template-columns:repeat(2,1fr)}.demo-body,.tech-body{grid-template-columns:1fr}.nav-links{display:none}}
+
+/* ===== 底部区域：与 http://www.ccunc.com/ 完全一致 ===== */
+.site-footer{margin-top:56px;background:linear-gradient(180deg,#F6F9FF,#EDF3FC);border-top:1px solid #E1EAF7;padding:40px 0 20px;color:#5b6b82}
+.site-footer .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.site-footer .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:26px}
+.site-footer .f-col h4{font-size:13.5px;color:#12234a;margin:0 0 12px;font-weight:800}
+.site-footer .f-col ul{list-style:none;padding:0;margin:0}
+.site-footer .f-col li{font-size:12.5px;color:#5b6b82;margin-bottom:9px;cursor:pointer;transition:color .2s}
+.site-footer .f-col li:hover{color:#00B2FF}
+.site-footer .f-brand-desc{font-size:12.5px;color:#5b6b82;line-height:1.9;margin:10px 0 14px}
+.site-footer .qr-box{width:96px;height:96px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#DDE9FF,#EDF5FF);border:1px dashed rgba(0,178,255,.4);color:#00B2FF;font-size:12px;flex-direction:column;gap:6px;cursor:pointer}
+.site-footer .footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid #DDE7F5;display:flex;justify-content:space-between;font-size:12px;color:#5b6b82;flex-wrap:wrap;gap:8px}
+.site-footer .logo-mark{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#00B2FF,#165DFF);color:#fff;font-size:17px;box-shadow:0 6px 14px rgba(0,178,255,.4)}
+.ftoast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#12234a;color:#fff;font-size:13px;line-height:1.6;padding:12px 18px;border-radius:10px;box-shadow:0 14px 30px rgba(3,12,28,.3);z-index:200;max-width:min(560px,90vw);display:none}
+@media(max-width:900px){.site-footer .footer-cols{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+  <div class="nav" id="nav">
+    <div class="nav-in">
+      <div class="brand"><i class="el-icon-files"></i>鉴定统计分析 · 套件</div>
+      <div class="nav-links">
+        <div class="nav-item">一个底座<i class="el-icon-arrow-down caret"></i>
+          <div class="drop"><a href="#value">价值</a><a href="#pain">痛点</a></div>
+        </div>
+        <div class="nav-item">能做什么<i class="el-icon-arrow-down caret"></i>
+          <div class="drop"><a href="#cap">四件事</a><a href="#demo">页面演示</a></div>
+        </div>
+        <div class="nav-item">看得见<i class="el-icon-arrow-down caret"></i>
+          <div class="drop"><a href="#demo">演示</a><a href="#tech">两层智能</a></div>
+        </div>
+        <div class="nav-item" onclick="openApply()">申请体验<i class="el-icon-arrow-right caret"></i></div>
+      </div>
+      <button class="btn btn-main" style="min-height:34px;padding:0 16px;font-size:13px" onclick="openApply()">申请体验</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <canvas class="hero-canvas"></canvas>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-type"><i class="el-icon-magic-stick"></i>AI 原生 · 深蓝到浅蓝</div>
+        <h1>AI + 鉴定分析 + 系统</h1>
+        <div class="slogan">AI 原生研判，家底算得准</div>
+        <div class="three">进度透明、结构清楚、预警前置</div>
+        <div class="btns">
+          <button class="btn btn-main" onclick="openApply()">申请体验</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('cap').scrollIntoView({behavior:'smooth'})">看看能做什么</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="pane"></div>
+        <div class="float f1"><span class="dot"></span>kfjd05 · 套件</div>
+        <div class="float f2"><span class="dot"></span>鉴定分析与决策</div>
+        <div class="float f3">深蓝渐变 · 网格 · 粒子</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="value">
+    <div class="wrap">
+      <h2>一个底座，贯通三层<small>AI 生产，人来签字</small></h2>
+      <div class="grid g3">
+        <div class="card"><div class="ic"><i class="el-icon-cpu"></i></div><h3>AI 中台先给结论与依据</h3><p>法规与历年结论进知识库，模型先给建议。</p></div>
+        <div class="card"><div class="ic"><i class="el-icon-user"></i></div><h3>AI 工作台只核关键判断</h3><p>AI 为主、人工审核为辅，签字在人手里。</p></div>
+        <div class="card"><div class="ic"><i class="el-icon-magic-stick"></i></div><h3>一句话改口径，当天上线</h3><p>低代码平台承载改动，不排期等版本。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pain" class="pain">
+    <div class="wrap">
+      <h2>不是慢，是说不清<small>四件事，件件卡在衔接处</small></h2>
+      <div class="grid g4">      <div class="card"><div class="ic"><i class="el-icon-warning-outline"></i></div><h3>进度靠问，问到谁算谁</h3><p>点开一条就能对号入座。</p></div>
+      <div class="card"><div class="ic"><i class="el-icon-warning-outline"></i></div><h3>开放率没人算，年报临时拼</h3><p>点开一条就能对号入座。</p></div>
+      <div class="card"><div class="ic"><i class="el-icon-warning-outline"></i></div><h3>划控理由散在纸上</h3><p>点开一条就能对号入座。</p></div>
+      <div class="card"><div class="ic"><i class="el-icon-warning-outline"></i></div><h3>到期未鉴定没人预警，年年漏</h3><p>点开一条就能对号入座。</p></div></div>
+    </div>
+  </section>
+
+  <section id="cap">
+    <div class="wrap">
+      <h2>四件事办到底<small>每条都能落到页面</small></h2>
+      <div class="grid g4">      <div class="card"><div class="ic"><i class="el-icon-document"></i></div><h3>进度驾驶舱</h3><p>承办人进度一屏对比</p></div>
+      <div class="card"><div class="ic"><i class="el-icon-document"></i></div><h3>开放率分析</h3><p>分全宗看开放差异</p></div>
+      <div class="card"><div class="ic"><i class="el-icon-document"></i></div><h3>预警处置</h3><p>分级预警转下年计划</p></div>
+      <div class="card"><div class="ic"><i class="el-icon-document"></i></div><h3>分析画布</h3><p>拖拽编排结论图</p></div></div>
+    </div>
+  </section>
+
+  <section id="demo" style="background:#f3f8ff">
+    <div class="wrap">
+      <h2>从台账到结论，三步走完<small>演示为模拟规模</small></h2>
+      <div class="demo-wrap" id="demoWrap">
+        <div class="demo-top">
+          <div class="tabs" id="demoTabs"></div>
+          <span style="font-size:12px;color:#8b99ad">自动播放 · 循环</span>
+        </div>
+        <div class="demo-body">
+          <div class="demo-left">
+            <h4 id="demoTitle"></h4>
+            <p id="demoDesc"></p>
+            <div class="demo-kv" id="demoKpis"></div>
+            <div class="progress"><i id="demoBar"></i></div>
+          </div>
+          <div class="demo-right">
+            <div class="mock">
+              <div class="mock-bar"><i></i><i></i><i></i><span id="mockName"></span></div>
+              <div class="mock-body">
+                <div class="mock-side" id="mockSide"></div>
+                <div class="mock-main">
+                  <div class="mock-kpis" id="mockKpis"></div>
+                  <div class="mock-row h">记录 · 状态 · 时间 · 责任人</div>
+                  <div class="mock-row">TEST-0001 · 未鉴定 · 2026-09 · 档案管理员</div>
+                  <div class="mock-row">TEST-0002 · 鉴定中 · 2026-10 · 鉴定员甲</div>
+                  <div class="mock-row">TEST-0003 · 待复审 · 2026-10 · 鉴定组长</div>
+                  <div class="mock-row">TEST-0004 · 已完成 · 2026-11 · 馆领导</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metric">
+    <div class="wrap">
+      <h2>少几个人、快几天<small>口径见悬停说明</small></h2>
+      <div class="metrics">      <div class="metric"><i class="el-icon-s-grid"></i><b>3</b><span>个模块</span><div class="note">出处：详细设计 19 模块中本子系统 3 个</div></div>
+      <div class="metric"><i class="el-icon-s-grid"></i><b>15</b><span>条预警</span><div class="note">出处：测试数据设计口径</div></div>
+      <div class="metric"><i class="el-icon-s-grid"></i><b>100%</b><span>留痕</span><div class="note">出处：结论/理由/依据三项必填</div></div>
+      <div class="metric"><i class="el-icon-s-grid"></i><b>按天计</b><span>上线周期</span><div class="note">出处：量级词，非实测数字</div></div></div>
+    </div>
+  </section>
+
+  <section id="tech" class="tech">
+    <div class="wrap">
+      <h2>一个底座，两层智能<small>AI 中台 + 低代码平台 = 软件项目 SOP</small></h2>
+      <div class="tech-tabs" id="techTabs">
+        <button class="on" data-i="0">AI 中台生产</button><button data-i="1">AI 工作台使用</button><button data-i="2">低代码改造</button>
+      </div>
+      <div class="tech-body">
+        <div class="tech-cards" id="techCards"></div>
+        <div class="tech-chart-box"><div style="font-size:14px;font-weight:600;color:#25324a;margin-bottom:8px" id="chartTitle"></div><div id="techChart"></div></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>四大智能体库协同，岗位 SOP 自主拆解编排自进化</h3><p>需求、设计、开发、测试四类智能体在同一套 SOP 上协作；五库让业务人员自助。</p></div>
+    </div>
+  </section>
+
+  <section><div class="wrap"><div class="cta">
+    <div><h2>把一年一遍，走成一条线</h2><p>建档、鉴定、报批、开放、分析，一条链走完。</p></div>
+    <button class="btn btn-main" onclick="openApply()">申请体验</button>
+  </div></div></section>
+
+  <footer id="footer" class="site-footer">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div class="f-col">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+            <span class="logo-mark"><i class="fa fa-cubes"></i></span>
+            <span style="font-size:15px;font-weight:800;color:#12234a;">苏柏亚AI智能低代码平台</span>
+          </div>
+          <div class="f-brand-desc">
+            AI中台+低代码平台：聚是生产线，散是高精尖。<br>
+            以AI使用为主、人工审核为辅，构建新一代企业级软件生产体系。
+          </div>
+          <div class="qr-box" onclick="ftoast('扫码预约演示：请联系商务获取演示二维码')">
+            <i class="fa fa-qrcode" style="font-size:26px;"></i>
+            <span>扫码预约演示</span>
+          </div>
+        </div>
+
+        <div class="f-col">
+          <h4>产品介绍</h4>
+          <ul>
+            <li onclick="fnav('cap')">面向AI的低代码平台</li>
+            <li onclick="fnav('tech')">通用AI中台</li>
+            <li onclick="fnav('tech')">AI中台+低代码平台</li>
+            <li onclick="fnav('demo')">重点页面</li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>解决方案</h4>
+          <ul>
+            <li onclick="ftoast('行业解决方案：面向制造、金融、政务、能源、医疗等行业提供AI驱动的低代码解决方案')">行业解决方案</li>
+            <li onclick="ftoast('零低一体开发：零代码快速搭建标准化场景，低代码补齐个性化细节')">零低一体开发</li>
+            <li onclick="ftoast('软件生产线：以智能体接力作业为核心，构建从需求到运维的全流程自动化')">软件生产线</li>
+            <li onclick="ftoast('多应用托管：统一底座多应用托管，一套平台支撑上百业务系统稳定运行')">多应用托管</li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>资源中心</h4>
+          <ul>
+            <li onclick="ftoast('文档资源：平台登录、引擎手册、智能体开发、低代码扩展与运维部署')">文档资源</li>
+            <li onclick="ftoast('PPT资源：产品白皮书与平台介绍材料')">PPT资源</li>
+            <li onclick="ftoast('客户案例：已服务多家企业客户，覆盖政务、档案、教育、制造等行业')">客户案例</li>
+            <li onclick="ftoast('产品知识库：沉淀引擎说明、组件手册、最佳实践与常见问题')">产品知识库</li>
+          </ul>
+        </div>
+
+        <div class="f-col">
+          <h4>关于我们</h4>
+          <ul>
+            <li onclick="ftoast('苏柏亚专注于企业级AI低代码平台研发，以通用AI中台与面向AI的低代码平台为核心')">公司简介</li>
+            <li onclick="ftoast('联系方式：咨询热线 400-000-0000 · business@suobaiya.com')">联系方式</li>
+            <li onclick="ftoast('产品语音介绍：演示环境中暂未挂载音频文件')">产品语音介绍</li>
+            <li onclick="ftoast('产品视频演示：演示环境中暂未挂载视频文件')">产品视频演示</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2024 苏柏亚智能科技 版权所有 · 保留所有权利</span>
+        <span>备案号：京ICP备00000000号-1 · 京公网安备 11000000000000号</span>
+      </div>
+    </div>
+  </footer>
+
+<div class="mask" id="applyMask">
+  <div class="modal">
+    <h3>申请体验</h3>
+    <div class="sub">填写后工作人员会尽快与您联系</div>
+    <form id="applyForm" onsubmit="return false">
+      <div class="row"><label>姓名 <span class="req">*</span></label><input id="fName" maxlength="20" placeholder="请输入姓名"></div>
+      <div class="row"><label>手机号 <span class="req">*</span></label><input id="fPhone" maxlength="11" placeholder="请输入手机号"></div>
+      <div class="row"><label>公司名称 <span class="req">*</span></label><input id="fCompany" maxlength="50" placeholder="请输入公司名称"></div>
+      <div class="row"><label>所属行业</label><select id="fIndustry"><option value="">请选择</option><option>政务公共服务</option><option>档案管理</option><option>教育</option><option>医疗</option><option>制造</option><option>其他</option></select></div>
+      <div class="row"><label>企业规模</label><select id="fScale"><option value="">请选择</option><option>1-50 人</option><option>51-200 人</option><option>201-500 人</option><option>500 人以上</option></select></div>
+      <div class="row"><label>业务场景与需求</label><textarea id="fNeed" placeholder="请简要描述您的业务场景与需求"></textarea></div>
+      <div class="err" id="fErr"></div>
+      <div class="foot"><button type="button" class="btn btn-ghost" onclick="closeApply()">取消</button><button type="button" class="btn btn-main" onclick="submitApply()">提交申请</button></div>
+    </form>
+    <div id="applyOk" style="display:none"><p class="ok">您的申请已提交，工作人员会尽快和您联系</p><div class="foot"><button class="btn btn-main" onclick="closeApply()">知道了</button></div></div>
+  </div>
+</div>
+
+<script>
+function openApply(){document.getElementById('applyMask').classList.add('on')}
+function closeApply(){document.getElementById('applyMask').classList.remove('on')}
+function submitApply(){
+  var name=document.getElementById('fName').value.trim();
+  var phone=document.getElementById('fPhone').value.trim();
+  var comp=document.getElementById('fCompany').value.trim();
+  var err=document.getElementById('fErr');err.textContent='';
+  if(!name||!phone||!comp){err.textContent='姓名、手机号、公司名称为必填项';return}
+  if(!/^1[3-9]\d{9}$/.test(phone)){err.textContent='请输入正确的手机号';return}
+  var payload={name:name,mobile:phone,company:comp,
+    industry:document.getElementById('fIndustry').value,
+    scale:document.getElementById('fScale').value,
+    summary:document.getElementById('fNeed').value};
+  fetch('http://sopia.cc/prod-api/api/lc/data-service/visitor_lc_sqsy_submit',{method:'POST',headers:{'Content-Type':'application/json','X-App-Id':'kxltki'},body:JSON.stringify(payload)})
+   .then(function(r){return r.json()}).then(function(res){
+     if(res&&res.code===200){document.getElementById('applyForm').style.display='none';document.getElementById('applyOk').style.display='block';}
+     else{err.textContent='提交失败，请稍后重试';}
+   }).catch(function(){err.textContent='提交失败，请稍后重试';});
+}
+</script>
+<script>
+(function(){
+  var c=document.querySelector('.hero-canvas');
+  if(c){var ctx=c.getContext('2d'),W=0,H=0,pts=[];
+    function resize(){var r=c.parentNode.getBoundingClientRect();W=c.width=r.width;H=c.height=r.height;}
+    function init(){pts=[];var n=Math.min(90,Math.round(W/16));for(var i=0;i<n;i++){pts.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28});}}
+    function tick(){ctx.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,214,255,'+(0.25+p.r/6)+')';ctx.fill();}
+      for(var a=0;a<pts.length;a++){for(var b=a+1;b<pts.length;b++){var dx=pts[a].x-pts[b].x,dy=pts[a].y-pts[b].y,d=Math.sqrt(dx*dx+dy*dy);if(d<120){ctx.beginPath();ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);ctx.strokeStyle='rgba(0,178,255,'+(0.16*(1-d/120))+')';ctx.lineWidth=1;ctx.stroke();}}}
+      requestAnimationFrame(tick);}
+    resize();init();tick();window.addEventListener('resize',function(){resize();init();});}
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('solid',window.scrollY>80);});
+  var SC=[{"title": "鉴定进度驾驶舱", "desc": "任务总量、承办人进度与月度走势", "kpis": [["24", "任务"], ["96", "应鉴卷数"], ["6", "承办人"]]}, {"title": "开放率分析台", "desc": "分全宗开放率与划控结构", "kpis": [["6", "全宗"], ["55-92%", "开放率区间"], ["5", "划控理由"]]}, {"title": "到期预警处置台", "desc": "分级预警核实后转下年计划", "kpis": [["15", "预警"], ["3", "等级"], ["4", "状态"]]}], di=0, paused=false, prog=0;
+  var tabs=document.getElementById('demoTabs');
+  SC.forEach(function(s,i){var b=document.createElement('button');b.className='tab-btn'+(i===0?' on':'');b.textContent=s.title;b.onclick=function(){di=i;prog=0;render();};tabs.appendChild(b);});
+  function render(){
+    var s=SC[di];
+    document.getElementById('demoTitle').textContent=s.title;
+    document.getElementById('demoDesc').textContent=s.desc;
+    document.getElementById('mockName').textContent=s.title;
+    var kv=document.getElementById('demoKpis');kv.innerHTML='';
+    s.kpis.forEach(function(k){var d=document.createElement('div');d.innerHTML='<b>'+k[0]+'</b><span>'+k[1]+'</span>';kv.appendChild(d);});
+    var mk=document.getElementById('mockKpis');mk.innerHTML='';
+    s.kpis.forEach(function(k){var d=document.createElement('div');d.innerHTML='<b>'+k[0]+'</b>'+k[1];mk.appendChild(d);});
+    Array.prototype.forEach.call(tabs.children,function(b,i){b.className='tab-btn'+(i===di?' on':'');});
+    var side=document.getElementById('mockSide');side.innerHTML='';
+    ['待办','进行中','待复核','已完成'].forEach(function(t,i){var b=document.createElement('b');if(i===0)b.className='on';b.textContent=t+(i===0?' 4':'');side.appendChild(b);});
+  }
+  render();
+  var wrap=document.getElementById('demoWrap');
+  wrap.addEventListener('mouseenter',function(){paused=true;});
+  wrap.addEventListener('mouseleave',function(){paused=false;});
+  setInterval(function(){if(!paused){di=(di+1)%SC.length;prog=0;render();}},4000);
+  setInterval(function(){if(!paused){prog=Math.min(100,prog+4);document.getElementById('demoBar').style.width=prog+'%';}},160);
+  var TECHS=[
+    {t:'模型先读法规与历年结论，建议先出。',d:'知识库沉淀条文与口径，结论有出处。',c:'AI 建议与人工确认占比（演示口径）'},
+    {t:'五库自助，岗位自动化',d:'知识、技能、提示词、工具、流程按需取用。',c:'业务人员五库使用分布（演示口径）'},
+    {t:'一句话改口径，当天上线',d:'字段、页面、服务同一条流水线改。',c:'改动到上线的耗时结构（演示口径）'}
+  ];
+  var chart=null, ti=0;
+  function renderTech(){
+    var box=document.getElementById('techCards');box.innerHTML='';
+    var t=TECHS[ti];
+    var c1=document.createElement('div');c1.className='card';c1.innerHTML='<h3>'+t.t+'</h3><p>'+t.d+'</p>';box.appendChild(c1);
+    var c2=document.createElement('div');c2.className='card';c2.innerHTML='<h3>AI 为主，人工审核为辅</h3><p>常规件快办，争议件逐条复核。</p>';box.appendChild(c2);
+    document.getElementById('chartTitle').textContent=t.c;
+    var dom=document.getElementById('techChart');
+    if(!window.echarts||!dom)return;
+    if(!chart)chart=echarts.init(dom);
+    var data=[[{name:'AI 建议',value:62},{name:'人工改判',value:24},{name:'人工新增',value:14}],
+              [{name:'知识库',value:30},{name:'技能库',value:22},{name:'提示词',value:20},{name:'MCP',value:12},{name:'SOP',value:16}],
+              [{name:'建模',value:28},{name:'页面',value:34},{name:'服务',value:22},{name:'发布',value:16}]][ti];
+    chart.setOption({tooltip:{trigger:'item'},legend:{bottom:0,itemWidth:10,itemHeight:10,textStyle:{fontSize:12}},
+      series:[{type:'pie',radius:['42%','68%'],center:['50%','46%'],itemStyle:{borderColor:'#fff',borderWidth:2},label:{fontSize:12},data:data,color:['#1d5fd0','#4a90e2','#7db4ff','#a9cdfd','#d6e8ff']}]},true);
+    chart.resize();
+  }
+  Array.prototype.forEach.call(document.getElementById('techTabs').children,function(b){
+    b.onclick=function(){ti=+b.dataset.i;Array.prototype.forEach.call(b.parentNode.children,function(x){x.classList.remove('on');});b.classList.add('on');renderTech();};
+  });
+  renderTech();
+  window.addEventListener('resize',function(){if(chart)chart.resize();});
+})();
+</script>
+
+<div class="ftoast" id="ftoast"></div>
+<script>
+function ftoast(msg){
+  var el=document.getElementById('ftoast');
+  el.textContent=msg;el.style.display='block';
+  clearTimeout(window.__ft);window.__ft=setTimeout(function(){el.style.display='none';},2600);
+}
+function fnav(id){
+  var el=document.getElementById(id);
+  if(el){window.scrollTo({top:el.offsetTop-64,behavior:'smooth'});}else{ftoast('该内容在本页未单独展开');}
+}
+</script>
+
+</body>
+</html>

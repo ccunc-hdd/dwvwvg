@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.1",
+  "systemName": "档案开放鉴定管理系统",
+  "systemKey": "dwvwvg",
+  "appId": "374215149378211840",
+  "projectName": "档案开放鉴定管理系统",
+  "projectUrl": "https://gitee.com/ccunc-hdd/dwvwvg",
+  "repoUrl": "https://gitee.com/ccunc-hdd/dwvwvg.git",
+  "sourceProject": "https://gitee.com/ccunc-hdd/AIcode",
+  "sourceProjectUrl": "https://gitee.com/ccunc-hdd/AIcode",
+  "sourceBranch": "dev",
+  "defaultBranch": "master",
+  "branch": "master",
+  "projectFolder": "dwvwvg",
+  "version": "1.0.0",
+  "license": "MIT",
+  "licenseFile": "LICENSE",
+  "releaseTime": "2026-12-16 16:21:09",
+  "provider": "北京苏柏亚科技有限公司",
+  "industry": "政务公共服务 / 档案管理 / 政府机关",
+  "summary": "AI + 档案开放鉴定管理系统：5 个子系统、19 个模块、16 项能力，把全宗案卷建账、到期三级鉴定、开放报批批复、社会查档服务与进度开放率预警串成一条链；本期无独立智能体，平台底座智能能力在人工确认下写入与办理。",
+  "description": "档案开放鉴定管理系统：面向国家综合档案馆，覆盖家底建账、到期三级鉴定、报批批复、开放目录与查档服务 5 个子系统 19 个模块；15 个重点页面支撑跨模块作业，AI 能力由慧点点智能开发平台底座提供，按口径问答、结构核对、质检拦截、生成与办理四类能力在人工确认下办理。本仓库只含应用包，需与开源平台 ccunc-hdd/AIcode 的 dev 分支合并后运行。产品页：http://sopia.cc/libs/dwvwvg/index.html",
+  "credentials": {
+    "sanitized": true,
+    "report": "凭证清理报告.json",
+    "placeholders": {
+      "apiKey": "MOCK_API_KEY_PLACEHOLDER",
+      "dbPassword": "MOCK_DB_PASSWORD_PLACEHOLDER",
+      "shareToken": "MOCK_SHARE_TOKEN_PLACEHOLDER",
+      "userPassword": "MOCK_USER_PASSWORD_PLACEHOLDER",
+      "initPassword": "MOCK_INIT_PASSWORD_PLACEHOLDER",
+      "mcpSecret": "MOCK_MCP_SECRET_PLACEHOLDER",
+      "smsAccount": "MOCK_SMS_ACCOUNT",
+      "smsPassword": "MOCK_SMS_PASSWORD",
+      "credential": "MOCK_CREDENTIAL_PLACEHOLDER"
+    },
+    "note": "MOCK_*（含短信平台账号/密码）均为模拟占位符，不是真实可用凭证；SQL 中占位符附近已加注释，部署时必须替换为真实配置。"
+  },
+  "database": {
+    "file": "database/dwvwvg.sql",
+    "databaseName": "db_dwvwvg",
+    "charset": "utf8mb4"
+  },
+  "frontend": {
+    "modules": "frontend/modules/dwvwvg",
+    "landing": "frontend/landing/dwvwvg"
+  },
+  "urls": {
+    "company": "http://www.ccunc.com/",
+    "project": "https://gitee.com/ccunc-hdd/dwvwvg",
+    "landingPc": "http://sopia.cc/libs/dwvwvg/index.html",
+    "landingMobile": "http://sopia.cc/libs/dwvwvg/index_m.html",
+    "appMarket": "http://sopia.cc/app/kxltki/portal/dynamic/lc_yysc/visitor-yysc",
+    "suiteMarket": "http://sopia.cc/app/kxltki/portal/dynamic/lc_tjsc/visitor-tjsc",
+    "sourceProject": "https://gitee.com/ccunc-hdd/AIcode",
+    "repo": "https://gitee.com/ccunc-hdd/dwvwvg.git"
+  },
+  "deployment": {
+    "requires": [
+      "AIcode 开源平台 dev 分支源码",
+      "本应用项目 dwvwvg"
+    ],
+    "mergeCommand": "git checkout dev && git remote add app https://gitee.com/ccunc-hdd/dwvwvg.git && git fetch app && git read-tree --prefix=dwvwvg/ -u app/master",
+    "importCommand": "mysql -u root -p db_dwvwvg < dwvwvg/database/dwvwvg.sql",
+    "frontendCopy": "cp -r dwvwvg/frontend/modules/dwvwvg huidiandian-ui/public/modules/"
+  }
+}
